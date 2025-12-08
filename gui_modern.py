@@ -3,20 +3,16 @@ import numpy as np
 import joblib
 from tensorflow.keras.models import load_model
 
-# Load model & scaler
 model = load_model("student_nn_model.keras")
 scaler = joblib.load("scaler.pkl")
 
-# App settings
-ctk.set_appearance_mode("dark")  # "dark" لو عايز مود أسود
-ctk.set_default_color_theme("dark-blue")  # blue, dark-blue, green
+ctk.set_appearance_mode("dark")
+ctk.set_default_color_theme("dark-blue")
 
 app = ctk.CTk()
 app.title("Student Performance Predictor")
 app.geometry("500x620")
 
-
-# Predict function
 def predict():
     try:
         hours = float(entry_hours.get())
@@ -34,8 +30,6 @@ def predict():
     except:
         result_label.configure(text="Invalid input!", text_color="red")
 
-
-# Frame Container
 frame = ctk.CTkFrame(app, corner_radius=15)
 frame.pack(pady=20, padx=20, fill="both")
 
@@ -43,7 +37,6 @@ title = ctk.CTkLabel(frame, text="Student Performance Predictor",
                      font=("Arial", 22, "bold"))
 title.pack(pady=20)
 
-# Inputs
 entry_hours = ctk.CTkEntry(frame, placeholder_text="Hours Studied")
 entry_hours.pack(pady=10)
 
